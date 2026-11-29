@@ -51,8 +51,20 @@
   }
 
   /* ---------------- Small helpers ---------------- */
+  /* Every call gives up after 20 seconds. If the direct route cannot get
+     through (some networks block supabase.co) the call is tried once more
+     through this site's own /sbx route. A timed-out save is not retried by
+     itself, as it may have reached the server: the person taps again. */
+  var API_ALT = '/sbx/itqxfypvrvwplzeeldaz/functions/v1/pledge-api';
   function post(body) {
-    return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    var payload = JSON.stringify(body);
+    function once(url) {
+      var ac = window.AbortController ? new AbortController() : null;
+      var tm = ac ? setTimeout(function () { ac.abort(); }, 20000) : null;
+      return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, signal: ac ? ac.signal : undefined })
+        .then(function (r) { clearTimeout(tm); return r; }, function (e) { clearTimeout(tm); throw e; });
+    }
+    return once(API).catch(function (e) { if (e && e.name === 'AbortError') throw e; return once(API_ALT); })
       .then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
   }
   function clean(s, max) {
