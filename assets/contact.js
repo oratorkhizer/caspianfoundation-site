@@ -90,10 +90,15 @@
       .then(function (tk) {
         body.turnstile = tk;
         body.ms = guard ? guard.ms() : '';
+        // Give up after 20 seconds, so a stuck network shows the failure
+        // message (the typed message stays in the form) instead of Sending...
+        var ac = window.AbortController ? new AbortController() : null;
+        if (ac) setTimeout(function () { ac.abort(); }, 20000);
         return fetch('/api/enquiry', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
+          body: JSON.stringify(body),
+          signal: ac ? ac.signal : undefined
         });
       })
       .then(function (r) { return r.json(); })
