@@ -259,4 +259,4 @@ h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
 
 /* labels in sentence case, no tracked capitals */
-html body .bs,html body .od-n,html body .od-hint{text-transform:none;letter-spacing:.01em}
+html body .bs,html body .od-n,html body .od-hint{text-transform:none!important;letter-spacing:.01em!important}
