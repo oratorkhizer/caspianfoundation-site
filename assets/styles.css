@@ -260,3 +260,15 @@ p,li{text-wrap:pretty}
 
 /* labels in sentence case, no tracked capitals */
 html body .bs,html body .od-n,html body .od-hint{text-transform:none!important;letter-spacing:.01em!important}
+
+/* Readable text, 21 December 2026 (NIC GIGW 3.0 asks for 4.5 to 1) */
+footer,footer a,footer li,.foot-brand p,.foot-bottom,.foot-bottom span,.foot-bottom a{color:#f3faf7!important}
+main p>a:not([class]),main li>a:not([class]),main td>a,main span>a:not([class]),.note>a{color:#1d6b52!important;text-decoration:underline}
+main a:not([class]):not(.sec-navy *):not(footer *){color:#1d6b52}
+section:not(.sec-navy) .kicker,.card>.tag{color:#7a5510!important}
+figcaption{color:#44604f!important}.od-hero>.od-n{color:#1d6b52!important}
+.std-choice{background:none;border:0;padding:4px 0;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.od-n{color:#1d6b52!important}.od-open>p,.od-end>p{color:#44604f!important}
+.btn-ghost,.btn-ghost-light{color:#1d6b52}.sec-navy .btn-ghost,.sec-navy .btn-ghost-light{color:#fff}
+.inner>.tag{color:#7a5510!important}.hero .lede,.card-navy{color:#f3faf7}.sec-navy .kicker,.sec-navy .band p{color:#f3faf7!important}
+.btn-ghost-light:not(.sec-navy *):not(.hero *){color:#1d5c48!important}.ticks li{color:#fff!important}section:not(.sec-navy):not(.band) .ticks li{color:inherit!important}
