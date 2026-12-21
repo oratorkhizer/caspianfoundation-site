@@ -272,3 +272,6 @@ figcaption{color:#44604f!important}.od-hero>.od-n{color:#1d6b52!important}
 .btn-ghost,.btn-ghost-light{color:#1d6b52}.sec-navy .btn-ghost,.sec-navy .btn-ghost-light{color:#fff}
 .inner>.tag{color:#7a5510!important}.hero .lede,.card-navy{color:#f3faf7}.sec-navy .kicker,.sec-navy .band p{color:#f3faf7!important}
 .btn-ghost-light:not(.sec-navy *):not(.hero *){color:#1d5c48!important}.ticks li{color:#fff!important}section:not(.sec-navy):not(.band) .ticks li{color:inherit!important}
+/* site standards 21 Dec 2026: readable buttons on the cream band, and the card on green */
+section:not(.sec-navy) .band .btn-ghost-light{color:#1d5c48!important;border-color:#1d5c48!important}
+.sec-navy .card-navy{background:rgba(0,0,0,.08)}
